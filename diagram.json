@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "author": "malshi wijerathna",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 38.4, "left": 52.84, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -44.8,
+      "left": -191.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 179.6,
+      "left": -189.2,
+      "rotate": 180,
+      "attrs": {}
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -66.9, "left": 205.8, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 31.2,
+      "left": -55.8,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h0" ] ],
+    [ "ldr1:GND", "esp:GND.3", "black", [ "h211.2", "v143.6" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h48", "v104.9" ] ],
+    [ "bz1:2", "esp:12", "blue", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.1", "red", [ "v0" ] ],
+    [ "servo1:PWM", "esp:13", "green", [ "h57.6", "v-29" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h76.8", "v-0.1" ] ],
+    [
+      "servo1:GND",
+      "esp:GND.3",
+      "black",
+      [ "h48", "v38.4", "h0", "v0", "h0", "v0", "h182.4", "v-163.2", "h-28.8" ]
+    ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v-19.2", "h-172.8", "v38.4", "h0" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.2", "black", [ "v19.2", "h-96" ] ]
+  ],
+  "dependencies": {}
+}
